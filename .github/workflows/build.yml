@@ -13,7 +13,9 @@ jobs:
       - run: |
           wget https://github.com/ps5-payload-dev/sdk/releases/download/v0.50/ps5-payload-sdk.zip
           sudo unzip ps5-payload-sdk.zip -d /opt
-      - run: make PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+      - run: |
+          bash tools/get-deps.sh
+          make PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
       - uses: actions/upload-artifact@v4
         with:
           name: elf-fw14
