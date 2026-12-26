@@ -1,0 +1,20 @@
+name: build
+on: workflow_dispatch
+jobs:
+  elf:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jpemendonca/PS5-Download-Manager
+          ref: v1.0.3
+          submodules: recursive
+      - run: sudo apt-get update && sudo apt-get install -y clang-18 lld-18 llvm-18 cmake
+      - run: |
+          wget https://github.com/ps5-payload-dev/sdk/releases/download/v0.50/ps5-payload-sdk.zip
+          sudo unzip ps5-payload-sdk.zip -d /opt
+      - run: make PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elf-fw14
+          path: "**/*.elf"
