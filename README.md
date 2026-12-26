@@ -3,8 +3,6 @@
 Compilação **não oficial** do PS5 Download Manager 1.0.3 para PS5 desbloqueado no firmware 14.00.
 Permite baixar arquivos de um link direto no console e gerenciá-los pelo celular ou PC.
 
-**Download:** (https://github.com/Magnuz-Gs/PS5-Download-Manager-FW14/releases)
-
 ## Como usar
 1. Envie o arquivo `.elf` ao PS5 com o seu payload loader.
 2. Acesse `http://IP_DO_PS5:8130` em um aparelho na mesma rede.
